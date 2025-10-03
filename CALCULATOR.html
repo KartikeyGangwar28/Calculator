@@ -1,0 +1,135 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Document</title>
+            <style>
+                body{
+                    background-color: black;
+                }
+                .r1{
+                    /* display: flex;
+                    justify-content: space-around;
+                    align-items: stretch; */
+                    background-color: rgb(58, 56, 56);
+                    color: white;
+                    border-style: none;
+                    border-radius: 100px;
+                height:60px ;
+                width: 59px;
+                    font-size: 25px;
+                    margin: 4px;
+                                
+                }
+                .r2{
+                    border-radius: 100px;
+                    height:60px ;
+                width: 59px;
+                    font-size: 25px;
+                    background-color: orange;
+                    color: white;
+                    border-style: none;
+                }
+                .r3{
+                    background-color: rgb(58, 56, 56);
+                    color: white;
+                    border-style: none;
+                    border-radius: 100px;
+                height:60px ;
+                width: 59px;
+                    font-size: 20px;
+                                margin: 4px;
+                }
+                .eval{
+                    background-color: rgb(58, 56, 56);
+                    color: white;
+                    border-style: none;
+                    border-radius: 100px;
+                height:60px ;
+                width: 59px;
+                    font-size: 25px;
+                    margin: 4px;
+                }
+                .display3{
+                    color: white;
+                    
+                }
+            </style>
+        </head>
+        <!-- remember to do this again using DOM ALL and add event listener -->
+        <body>
+            <h1 class="display3">
+
+
+
+            </h1>
+            
+            <div class="">
+                <button class="r1" onclick="enterValue(1)">1</button>
+            <button class="r1" onclick="enterValue(2)">2</button>
+            <button class="r1"  onclick="enterValue(3)" >3</button>
+            <button class="r2" onclick="enterValue(' + ')">+</button> 
+        </div>
+            <div>
+                <button onclick="enterValue(4)"  class="r1">4</button>
+            <button onclick="enterValue(5)" class="r1">5</button>
+            <button onclick="enterValue(6)" class="r1">6</button>
+            <button onclick="enterValue(' - ')" class="r2" >-</button>
+        </div>
+            <div>
+            <button onclick="enterValue(7)" class="r1">7</button>
+            <button onclick="enterValue(8)" class="r1">8</button>
+            <button onclick="enterValue(9)" class="r1">9</button>
+            <button onclick="enterValue(' * ')" class="r2">*</button>
+        </div>
+            <div>
+            <button onclick="enterValue(0)" class="r1">0</button>
+            <button onclick="enterValue(' . ')" class="r1">.</button>
+            <button  class="eval" onclick="evaluate2()";>=</button>
+            <button onclick="enterValue(' / ')"  class="r2">/</button>
+        </div>
+    <button onclick="clearCalc()" class="r3">clear</button>
+            <script>
+            let calculation = '' //empty string to save results
+            const displaySaved = localStorage.getItem('calculation') //saving it in a const to use later
+    if(displaySaved){calculation=displaySaved //now if we have item stored in our local storage it won't vanish from display screen on refresh
+            document.querySelector('.display3').innerHTML = calculation; //is statement se display screen pe last result load hoga
+
+    };
+                
+
+            
+                function enterValue(number){
+                calculation+=number;
+                console.log(calculation)
+    document.querySelector('.display3').innerHTML = calculation;
+        localStorage.setItem('calculation' , calculation)
+
+                }
+            
+    function evaluate2(){ //agar isko evaluate name dediya to error hoga because evaluate is already a global function in js
+        calculation = eval(calculation);
+            console.log(calculation);
+
+            document.querySelector('.display3').innerHTML = calculation;
+                localStorage.setItem('calculation' , calculation)
+                    localStorage.setItem('calculation' , calculation)
+
+
+        }     
+        function clearCalc(){
+            calculation = '';
+            console.log(calculation)
+                
+                        document.querySelector('.display3').innerHTML = calculation;
+    localStorage.setItem('calculation' , calculation)
+
+
+        }
+        //next time make it using DOM ALL and adding event listener
+
+    
+            </script>
+        </body>
+        </html>
